@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>ScreamDB - A Horror Streaming Database</title>
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Almendra%20SC">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	
+	<body class="w3-padding-24">
+		<script>
+			window.addEventListener("load", function() {
+				
+				// Remove any existing text decorations on movie nav buttons
+				let nav_buttons = document.querySelectorAll(".nav_button");
+				nav_buttons.forEach(nav_button => {
+					nav_button.classList.remove("w3-white");
+					nav_button.classList.remove("w3-text-red");
+					nav_button.classList.remove("w3-bold");
+				});
+				
+				// Hide the header, home blurb, movie grid, and donation block
+				document.getElementById("home_header").style.display = "none";
+				document.getElementById("home_blurb").style.display = "none";
+				document.getElementById("movie_grid").style.display = "none";
+				
+				// Hide the main nav menu and re-structure the main display
+				document.getElementById("body_grid").style.display= "block";
+				document.getElementById("main_nav").style.display = "none";
+				
+				// Load the donate page
+				document.getElementById("donate_form").style.display = "block";
+			});
+			
+			// Loads a simulation "receipt" in an alert window
+			function loadReceipt() {
+				let message = `${document.getElementById("fname").value} ` + 
+					`${document.getElementById("lname").value}\n` + 
+					`${document.getElementById("email").value}\n` + 
+					`${document.getElementById("amount").value}\n` + 
+					`${document.getElementById("card").value}`;
+				alert(message);
+			}
+		</script>
+		
+		<div class="w3-container w3-content w3-black" id="body_container">
+			<header>
+				<div class="w3-center">
+					<h1 id="anchor">ScreamDB</h1>
+					<a href="index.html?filter=all" class="w3-button">Movies</a>
+					<a href="directors.html" class="w3-bar-item w3-button nav_button" id="directors">
+							Director Bios</a>
+					<a href="donate.html" class="w3-bar-item w3-button nav_button" id="donate">
+							Donate</a>
+				</div>
+				<div class="w3-grid" id="home_header"></div>
+			</header>
+			
+			<div class="w3-grid" id="body_grid">
+				<nav id="main_nav">
+					<div class="w3-bar-block" id="nav_bar">
+						<a href="index.html?filter=home" class="w3-bar-item w3-button nav_button" id="home">Home</a>
+						<a href="index.html?filter=all" class="w3-bar-item w3-button nav_button" id="all">All Movies</a>
+						<h2 class="w3-center w3-crimson w3-large">Streaming Services</h2>
+						<a href="service.html?filter=prime" class="w3-bar-item w3-button nav_button" id="prime">
+							Amazon Prime</a>
+						<a href="service.html?filter=apple" class="w3-bar-item w3-button nav_button" id="apple">
+							Apple TV</a>
+						<a href="service.html?filter=hbo" class="w3-bar-item w3-button nav_button" id="hbo">
+							HBO Max</a>
+						<a href="service.html?filter=hulu" class="w3-bar-item w3-button nav_button" id="hulu">
+							Hulu</a>
+						<a href="service.html?filter=netflix" class="w3-bar-item w3-button nav_button" id="netflix">
+							Netflix</a>
+						<h2 class="w3-center w3-crimson w3-large">Genres</h2>
+						<a href="genre.html?filter=bodyg" class="w3-bar-item w3-button nav_button" id="bodyg">
+							Body</a>
+						<a href="genre.html?filter=creature" class="w3-bar-item w3-button nav_button" id="creature">
+							Creature</a>
+						<a href="genre.html?filter=slasher" class="w3-bar-item w3-button nav_button" id="slasher">
+							Slasher</a>
+						<a href="genre.html?filter=space" class="w3-bar-item w3-button nav_button" id="space">
+							Space</a>
+						<h2 class="w3-center w3-crimson w3-large">Decades</h2>
+						<a href="decade.html?filter=50s" class="w3-bar-item w3-button nav_button" id="50s">
+							1950s</a>
+						<a href="decade.html?filter=70s" class="w3-bar-item w3-button nav_button" id="70s">
+							1970s</a>
+						<a href="decade.html?filter=80s" class="w3-bar-item w3-button nav_button" id="80s">
+							1980s</a>
+						<a href="decade.html?filter=90s" class="w3-bar-item w3-button nav_button" id="90s">
+							1990s</a>
+						<a href="decade.html?filter=10s" class="w3-bar-item w3-button nav_button" id="10s">
+							2010s</a>
+					</div>
+				</nav>
+				
+				<main>
+					<div id="home_blurb"></div>
+					<div id="movie_grid"></div>
+					<div id="donate_form">
+						<form class="w3-padding" onsubmit="loadReceipt()" method="post">
+							<div class="w3-grid w3-padding-small" id="form_contact">
+								<span class="w3-padding-small">
+									<label for="fname">First Name</label><br>
+									<input type="text" id="fname" name="fname" required><br>
+								</span>
+								<span class="w3-padding-small">
+									<label for="lname">Last Name</label><br>
+									<input type="text" id="lname" name="lname" required><br>
+								</span>
+								<span class="w3-padding-small">
+									<label for="email">Email Address</label><br>
+									<input type="text" id="email" name="email" size="40" required><br>
+								</span>
+							</div><br>
+							<div class="w3-grid w3-padding-small" id="form_payment">
+								<span class="w3-padding-small">
+									<label for="amount">Donation Amount</label><br>
+									<input type="text" id="amount" name="amount" size="30" required><br>
+								</span>
+								<span class="w3-padding-small">
+									<label for="card">Credit Card Number</label><br>
+									<input type="text" id="card" name="card" size="30" required><br>
+								</span>
+								<span class="w3-padding-small">
+									<label for="cvv">CVV</label><br>
+									<input type="text" id="cvv" name="cvv" size="3" required><br>
+								</span>
+							</div><br>
+							<div class="w3-grid w3-padding-small" id="form_submit">
+								<input type="submit" value="Submit Payment">
+							</div>
+						</form>
+					</div>
+				</main>
+			</div><!-- body_grid -->
+		</div><!-- w3 body content wrapper -->
+		<br>
+		<footer class="w3-container w3-content w3-center w3-padding w3-black" id="footer_container">
+			<a href="#anchor">Back to Top</a>
+		</footer>
+	</body>
+</html>

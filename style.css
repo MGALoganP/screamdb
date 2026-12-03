@@ -1,0 +1,95 @@
+/* All Pages */
+body {
+	background-image: url("img/background.jpg");
+}
+
+h1 {
+	font-family: "Almendra SC", serif;
+	font-size: 72px;
+}
+
+#body_container {
+	border-style: ridge;
+	border-color: #a20025;
+}
+
+#body_grid {
+	grid-template-columns: 1fr 4fr;
+	gap: 5px;
+	padding: 8px;
+}
+
+#footer_container {
+	border-style: ridge;
+	border-color: #a20025;
+}
+
+
+/* Movies Page */
+#service_body {
+	background-image: url("img/service_background.jpg");
+}
+
+#service_header, #genre_header, #decade_header {
+	display: block;
+}
+
+#prime_header, #apple_header, #hbo_header, #hulu_header, #netflix_header {
+	font-weight: bold;
+}
+
+#nav_bar {
+	border-style: ridge;
+	border-color: #a20025;
+}
+
+#movie_grid {
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 5px;
+	display: none;
+}
+
+#movie_grid img {
+	max-width: 100%;
+}
+
+.service_logo {
+	width: 25%;
+}
+
+
+/* Director Bios Page */
+#director_bios div {
+	grid-template-columns: 1fr 3fr;
+}
+
+#director_bios img {
+	border-radius: 15%;
+	width: 100%;
+}
+
+
+/* Donations Form Page */
+#form_grid {
+	grid-template-columns: 1fr;
+}
+
+#form_contact {
+	grid-template-columns: 1fr 1fr 2fr;
+	gap: 2px;
+}
+
+#form_payment {
+	grid-template-columns: 2fr 2fr 1fr;
+	gap: 2px;
+}
+
+#form_submit {
+	grid-template-columns: 1fr;
+}
+
+@media screen and (max-width:950px) {
+	#form_contact, #form_submit, #form_payment {
+		display: block;
+	}
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>ScreamDB - A Horror Streaming Database</title>
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Almendra%20SC">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	
+	<body class="w3-padding-24">
+		<script>
+			window.addEventListener("load", function() {
+				
+				// Remove any existing text decorations on movie nav buttons
+				let nav_buttons = document.querySelectorAll(".nav_button");
+				nav_buttons.forEach(nav_button => {
+					nav_button.classList.remove("w3-white");
+					nav_button.classList.remove("w3-text-red");
+					nav_button.classList.remove("w3-bold");
+				});
+				
+				// Hide the home header
+				document.getElementById("home_header").style.display = "none";
+				
+				// Hide the main nav menu and re-structure the main display
+				document.getElementById("body_grid").style.display= "block";
+				document.getElementById("main_nav").style.display = "none";
+				
+				// Load the director bios page
+				document.getElementById("director_bios").style.display = "block";
+			});
+		</script>
+		
+		<div class="w3-container w3-content w3-black" id="body_container">
+			<header>
+				<div class="w3-center">
+					<h1 id="anchor">ScreamDB</h1>
+					<a href="index.html?filter=all" class="w3-button">Movies</a>
+					<a href="directors.html" class="w3-bar-item w3-button nav_button" id="directors">
+							Director Bios</a>
+					<a href="donate.html" class="w3-bar-item w3-button nav_button" id="donate">
+							Donate</a>
+				</div>
+				<div class="w3-grid" id="home_header"></div>
+			</header>
+			
+			<div class="w3-grid" id="body_grid">
+				<nav id="main_nav">
+					<div class="w3-bar-block" id="nav_bar">
+						<a href="index.html?filter=home" class="w3-bar-item w3-button nav_button" id="home">Home</a>
+						<a href="index.html?filter=all" class="w3-bar-item w3-button nav_button" id="all">All Movies</a>
+						<h2 class="w3-center w3-crimson w3-large">Streaming Services</h2>
+						<a href="service.html?filter=prime" class="w3-bar-item w3-button nav_button" id="prime">
+							Amazon Prime</a>
+						<a href="service.html?filter=apple" class="w3-bar-item w3-button nav_button" id="apple">
+							Apple TV</a>
+						<a href="service.html?filter=hbo" class="w3-bar-item w3-button nav_button" id="hbo">
+							HBO Max</a>
+						<a href="service.html?filter=hulu" class="w3-bar-item w3-button nav_button" id="hulu">
+							Hulu</a>
+						<a href="service.html?filter=netflix" class="w3-bar-item w3-button nav_button" id="netflix">
+							Netflix</a>
+						<h2 class="w3-center w3-crimson w3-large">Genres</h2>
+						<a href="genre.html?filter=bodyg" class="w3-bar-item w3-button nav_button" id="bodyg">
+							Body</a>
+						<a href="genre.html?filter=creature" class="w3-bar-item w3-button nav_button" id="creature">
+							Creature</a>
+						<a href="genre.html?filter=slasher" class="w3-bar-item w3-button nav_button" id="slasher">
+							Slasher</a>
+						<a href="genre.html?filter=space" class="w3-bar-item w3-button nav_button" id="space">
+							Space</a>
+						<h2 class="w3-center w3-crimson w3-large">Decades</h2>
+						<a href="decade.html?filter=50s" class="w3-bar-item w3-button nav_button" id="50s">
+							1950s</a>
+						<a href="decade.html?filter=70s" class="w3-bar-item w3-button nav_button" id="70s">
+							1970s</a>
+						<a href="decade.html?filter=80s" class="w3-bar-item w3-button nav_button" id="80s">
+							1980s</a>
+						<a href="decade.html?filter=90s" class="w3-bar-item w3-button nav_button" id="90s">
+							1990s</a>
+						<a href="decade.html?filter=10s" class="w3-bar-item w3-button nav_button" id="10s">
+							2010s</a>
+					</div>
+				</nav>
+				
+				<main>
+					<div id="director_bios">
+						<div class="w3-grid w3-padding">
+							<a href="https://www.imdb.com/name/nm0000127/#credits" target="_blank"><img src="img/craven.jpeg" alt="Director Wes Craven"></a>
+							<p class="w3-padding">Wes Craven has been challenging audiences with his bold visions since the release of his first feature film, 
+							The Last House of the Left, in 1972. Craven reinvented the youth horror genre again in 1984 with the classic 
+							A Nightmare on Elm Street. He conceived and co-wrote Elm Street III as well, and then after an absence 
+							of three more sequels, deconstructed the genre a decade after the original, writing and directing the audacious 
+							Wes Craven’s New Nightmare, and introduced the concept of self-reflexive genre films to the world. 
+							In 1996 Craven reached a new level of success with the release of Scream</p>
+						</div>
+						<div class="w3-grid w3-padding w3-rtl">
+							<a href="https://www.imdb.com/name/nm0000118/#credits" target="_blank"><img src="img/carpenter.jpg" alt="Director John Carpenter"></a>
+							<p class="w3-padding">John Carpenter is an influential filmmaker, screenwriter, producer, composer and musician 
+							whose work has shaped modern horror, sci-fi and genre cinema for decades. 
+							Carpenter’s breakthrough film was HALLOWEEN (1978), the seminal horror film; made for $300,000, 
+							it was the most profitable independent movie of its day, and to date has spawned several sequels.
+							Following HALLOWEEN, he further established his reputation with such genre hits as THE FOG, 
+							THEY LIVE, PRINCE OF DARKNESS, IN THE MOUTH OF MADNESS, CHRISTINE and THE WARD</p>
+						</div>
+						<div class="w3-grid w3-padding">
+							<a href="https://www.imdb.com/name/nm0000343/#credits" target="_blank"><img src="img/cronenberg.jpg" alt="Director David Cronenberg"></a>
+							<p class="w3-padding">David Cronenberg is best known for movies that employed elements of horror and science fiction 
+							to vividly explore the disturbing intersections between technology, the human body, and subconscious desire. 
+							Cronenberg’s many films include Stereo, Crimes of the Future, Fast Company, The Brood, The Dead Zone, The Fly, 
+							Naked Lunch, M. Butterfly, Crash, A History of Violence, A Dangerous Method, and Cosmopolis</p>
+						</div>
+						<div class="w3-grid w3-padding w3-rtl">
+							<a href="https://www.imdb.com/name/nm0192446/#credits" target="_blank"><img src="img/cunningham.jpg" alt="Director Sean S. Cunningham"></a>
+							<p class="w3-padding">Sean S. Cunningham directed a few exploitation titles before teaming with Wes Craven on the cult classic 
+							Last House on the Left. He returned to horror in 1980 and hit pay dirt with a little slasher film called 
+							Friday The 13th. Cunningham sold the film on its unique title before he even had written a script 
+							or cast any actors</p>
+						</div>
+						<div class="w3-grid w3-padding">
+							<a href="https://www.imdb.com/name/nm0001361/#credits" target="_blank"><img src="img/hooper.jpg" alt="Director Tobe Hooper"></a>
+							<p class="w3-padding">Tobe Hooper was a director, writer and producer best known for his work in the horror genre 
+							including the films Poltergeist and The Texas Chain Saw Massacre and its sequel. His television work 
+							included a two-part adaptation of Stephen King’s Salem's Lot for CBS, and episodes of Amazing Stories, 
+							The Equalizer, Freddy’s Nightmares, Tales From the Crypt, The Others, Night Visions and Masters of Horror</p>
+						</div>
+					</div>
+				</main>
+			</div><!-- body_grid -->
+		</div><!-- w3 body content wrapper -->
+		<br>
+		<footer class="w3-container w3-content w3-center w3-padding w3-black" id="footer_container">
+			<a href="#anchor">Back to Top</a>
+		</footer>
+	</body>
+</html>

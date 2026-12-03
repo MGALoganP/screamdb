@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>ScreamDB - A Horror Streaming Database</title>
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Almendra%20SC">
+		<link rel="stylesheet" href="style.css">
+	</head>
+	
+	<body class="w3-padding-24">
+		
+		<script>
+			window.addEventListener("load", function() {
+				// Hide the homepage paragraph and load the movie grid if needed
+				document.getElementById("home_blurb").style.display = "none";
+				document.getElementById("movie_grid").style.display = "grid";
+				
+				// Accompanying html pages will provide a filter to load the correct HTML/CSS
+				// Check for the page filter variable from the URL and populate the page
+				const params = new URLSearchParams(location.search);
+				const url_filter = params.get("filter");
+				loadDecade(url_filter);
+			});
+			
+			function loadDecade(decade_name) {
+				// Remove any existing text decorations on nav buttons
+				let nav_buttons = document.querySelectorAll(".nav_button");
+				nav_buttons.forEach(nav_button => {
+					nav_button.classList.remove("w3-white");
+					nav_button.classList.remove("w3-text-red");
+					nav_button.classList.remove("w3-bold");
+				});
+				
+				// Place text decorations on appropriate button
+				document.getElementById(decade_name).classList.add("w3-white");
+				document.getElementById(decade_name).classList.add("w3-text-red");
+				document.getElementById(decade_name).classList.add("w3-bold");
+				
+				// Hide all header divs
+				let decade_headers = document.querySelectorAll(".dcd_hdr");
+				decade_headers.forEach(dcd_hdr => {
+					dcd_hdr.style.display = "none";
+				});
+				
+				// Background image, header contents, and border colors are updated for each decade page
+				let background_location = "";
+				let header_name = ""
+				let border_color = "";
+				switch (decade_name) {
+					case "50s":
+						background_location = "url('img/1950s.jpg')";
+						header_name = "50s_header";
+						border_color = "#cddc39";
+						break;
+					case "70s":
+						background_location = "url('img/1970s.jpg')";
+						header_name = "70s_header";
+						border_color = "#ff5722";
+						break;
+					case "80s":
+						background_location = "url('img/1980s.jpg')";
+						header_name = "80s_header";
+						border_color = "#ffeb3b";
+						break;
+					case "90s":
+						background_location = "url('img/1990s.jpg')";
+						header_name = "90s_header";
+						border_color = "#673ab7";
+						break;
+					case "10s":
+						background_location = "url('img/2010s.jpg')";
+						header_name = "10s_header";
+						border_color = "#00ffff";
+						break;
+				}
+				// Update the body elements
+				document.body.style.backgroundImage = background_location;
+				document.getElementById(header_name).style.display = "inline";
+				document.getElementById("body_container").style.borderColor = border_color;
+				document.getElementById("nav_bar").style.borderColor = border_color;
+				document.getElementById("footer_container").style.borderColor = border_color;
+				
+				// Load movies
+				let movies = document.querySelectorAll(".movie");
+				movies.forEach(movie => {
+					// Hide all movies initially
+					movie.style.display = "none";
+					
+					// Gather tag data and only display page-appropriate movies
+					let tags = movie.getAttribute("data-tags");
+					if (tags.includes(decade_name)) {
+						movie.style.display = "inline";
+					}
+					
+				});
+			}
+		</script>
+		
+		<div class="w3-container w3-content w3-black" id="body_container">
+			<header>
+				<h1 class="w3-center" id="anchor">ScreamDB</h1>
+				<div id="decade_header">
+					<div class="dcd_hdr w3_container w3-xxlarge w3-bold w3-center" id="50s_header"><p>1950s</p></div>
+					<div class="dcd_hdr w3_container w3-xxlarge w3-bold w3-center" id="70s_header"><p>1970s</p></div>
+					<div class="dcd_hdr w3_container w3-xxlarge w3-bold w3-center" id="80s_header"><p>1980s</p></div>
+					<div class="dcd_hdr w3_container w3-xxlarge w3-bold w3-center" id="90s_header"><p>1990s</p></div>
+					<div class="dcd_hdr w3_container w3-xxlarge w3-bold w3-center" id="10s_header"><p>2010s</p></div>
+				</div>
+			</header>
+			
+			<div class="w3-grid" id="body_grid">
+				<nav>
+					<div class="w3-bar-block" id="nav_bar">
+						<a href="index.html?filter=home" class="w3-bar-item w3-button nav_button" id="home">Home</a>
+						<a href="index.html?filter=all" class="w3-bar-item w3-button nav_button" id="all">All Movies</a>
+						<h2 class="w3-center w3-crimson w3-large">Streaming Services</h2>
+						<a href="service.html?filter=prime" class="w3-bar-item w3-button nav_button" id="prime">
+							Amazon Prime</a>
+						<a href="service.html?filter=apple" class="w3-bar-item w3-button nav_button" id="apple">
+							Apple TV</a>
+						<a href="service.html?filter=hbo" class="w3-bar-item w3-button nav_button" id="hbo">
+							HBO Max</a>
+						<a href="service.html?filter=hulu" class="w3-bar-item w3-button nav_button" id="hulu">
+							Hulu</a>
+						<a href="service.html?filter=netflix" class="w3-bar-item w3-button nav_button" id="netflix">
+							Netflix</a>
+						<h2 class="w3-center w3-crimson w3-large">Genres</h2>
+						<a href="genre.html?filter=bodyg" class="w3-bar-item w3-button nav_button" id="bodyg">
+							Body</a>
+						<a href="genre.html?filter=creature" class="w3-bar-item w3-button nav_button" id="creature">
+							Creature</a>
+						<a href="genre.html?filter=slasher" class="w3-bar-item w3-button nav_button" id="slasher">
+							Slasher</a>
+						<a href="genre.html?filter=space" class="w3-bar-item w3-button nav_button" id="space">
+							Space</a>
+						<h2 class="w3-center w3-crimson w3-large">Decades</h2>
+						<button type="button" class="w3-bar-item w3-button nav_button" id="50s" onclick="loadDecade('50s')">1950s</button>
+						<button type="button" class="w3-bar-item w3-button nav_button" id="70s" onclick="loadDecade('70s')">1970s</button>
+						<button type="button" class="w3-bar-item w3-button nav_button" id="80s" onclick="loadDecade('80s')">1980s</button>
+						<button type="button" class="w3-bar-item w3-button nav_button" id="90s" onclick="loadDecade('90s')">1990s</button>
+						<button type="button" class="w3-bar-item w3-button nav_button" id="10s" onclick="loadDecade('10s')">2010s</button>
+					</div>
+				</nav>
+				
+				<main>
+					<div id="home_blurb"></div>
+					<div class="w3-grid" id="movie_grid">
+						<div class="movie" data-tags="apple, creature, netflix, prime, space, 70s">
+							<a href="https://www.imdb.com/title/tt0078748" target="_blank">
+							<img src="img/alien.png" alt="Movie poster for Alien"></a>
+							<p class="w3-center">Alien<br>1979<br>1h57m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo">
+							<img src="img/netflix.png" alt="Netflix logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, prime, creature, space, 10s">
+							<a href="https://www.imdb.com/title/tt1772240" target="_blank">
+							<img src="img/apollo18.png" alt="Movie poster for Apollo 18"></a>
+							<p class="w3-center">Apollo 18<br>2011<br>1h26m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, creature, hulu, prime, 90s">
+							<a href="https://www.imdb.com/title/tt0099052" target="_blank">
+							<img src="img/arachnophobia.png" alt="Movie poster for Arachnophobia"></a>
+							<p class="w3-center">Arachnaphobia<br>1990<br>1h49m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo">
+							<img src="img/hulu.png" alt="Hulu logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, bodyg, creature, hbo, prime, space, 50s">
+							<a href="https://www.imdb.com/title/tt0051418" target="_blank">
+							<img src="img/theblob.png" alt="Movie poster for The Blob"></a>
+							<p class="w3-center">The Blob<br>1958<br>1h26m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo">
+							<img src="img/hbo.png" alt="HBO Max logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, prime, bodyg, space, 90s">
+							<a href="https://www.imdb.com/title/tt0119081" target="_blank">
+							<img src="img/eventhorizon.png" alt="Movie poster for Event Horizon"></a>
+							<p class="w3-center">Event Horizon<br>1997<br>1h36m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, bodyg, creature, hulu, prime, 80s">
+							<a href="https://www.imdb.com/title/tt0091064" target="_blank">
+							<img src="img/thefly.png" alt="Movie poster for The Fly"></a>
+							<p class="w3-center">The Fly<br>1986<br>1h36m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo">
+							<img src="img/hulu.png" alt="Hulu logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="netflix, slasher, 80s">
+							<a href="https://www.imdb.com/title/tt0080761" target="_blank">
+							<img src="img/fridaythe13th.png" alt="Movie poster for Friday the 13th"></a>
+							<p class="w3-center">Friday the 13th<br>1980<br>1h30m<br>
+							<img src="img/netflix.png" alt="Netflix logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="hbo, creature, 50s">
+							<a href="https://www.imdb.com/title/tt0047034" target="_blank">
+							<img src="img/godzilla.png" alt="Movie poster for Godzilla"></a>
+							<p class="w3-center">Godzilla<br>1954<br>1h36m<br>
+							<img src="img/hbo.png" alt="HBO Max logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, prime, bodyg, space, 50s">
+							<a href="https://www.imdb.com/title/tt0049366" target="_blank">
+							<img src="img/invasion.png" alt="Movie poster for Invasion of the Body Snatchers"></a>
+							<p class="w3-center">Invasion of the Body Snatchers<br>1956<br>1h20m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, creature, hbo, prime, 10s">
+							<a href="https://www.imdb.com/title/tt4779682" target="_blank">
+							<img src="img/themeg.png" alt="Movie poster for The Meg"></a>
+							<p class="w3-center">The Meg<br>2018<br>1h53m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo">
+							<img src="img/hbo.png" alt="HBO Max logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="hbo, hulu, slasher, 90s">
+							<a href="https://www.imdb.com/title/tt0117571" target="_blank">
+							<img src="img/scream.png" alt="Movie poster for Scream"></a>
+							<p class="w3-center">Scream<br>1996<br>1h51m<br>
+							<img src="img/hbo.png" alt="HBO Max logo" class="service_logo">
+							<img src="img/hulu.png" alt="Hulu logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="netflix, prime, slasher, 70s">
+							<a href="https://www.imdb.com/title/tt0072271" target="_blank">
+							<img src="img/texaschainsawmassacre.png" alt="Movie poster for The Texas Chainsaw Massacre"></a>
+							<p class="w3-center">The Texas Chainsaw Massacre<br>1974<br>1h23m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/netflix.png" alt="Netflix logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, bodyg, creature, prime, 80s">
+							<a href="https://www.imdb.com/title/tt0084787" target="_blank">
+							<img src="img/thething.png" alt="Movie poster for The Thing"></a>
+							<p class="w3-center">The Thing<br>1982<br>1h49m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, prime, slasher, 70s">
+							<a href="https://www.imdb.com/title/tt0075342" target="_blank">
+							<img src="img/sundown.png" alt="Movie poster for The Town That Dreaded Sundown"></a>
+							<p class="w3-center">The Town That Dreaded Sundown<br>1976<br>1h30m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+						<div class="movie" data-tags="apple, prime, slasher, 10s">
+							<a href="https://www.imdb.com/title/tt1853739" target="_blank">
+							<img src="img/yourenext.png" alt="Movie poster for You're Next"></a>
+							<p class="w3-center">You're Next<br>2011<br>1h35m<br>
+							<img src="img/amazon.png" alt="Amazon Prime logo" class="service_logo">
+							<img src="img/apple.png" alt="Apple TV logo" class="service_logo"></p>
+						</div>
+					</div><!-- main_wrapper -->
+				</main>
+			</div><!-- body_grid -->
+		</div><!-- w3 body content wrapper -->
+		<br>
+		<footer class="w3-container w3-content w3-center w3-padding w3-black" id="footer_container">
+			<a href="#anchor">Back to Top</a>
+		</footer>
+	</body>
+</html>
